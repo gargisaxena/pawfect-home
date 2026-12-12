@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pawfect Home — Every Paw Deserves Love.</title>
+
+  <!-- Google Fonts: Fredoka (Rounded Headings) & Plus Jakarta Sans (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFDF9',
+            blush: {
+              50: '#FFF5F7',
+              100: '#FCE7EC',
+              200: '#F8CFD9',
+              500: '#E57393',
+              600: '#D15679',
+            },
+            lavender: {
+              50: '#F7F4FC',
+              100: '#EDE7F6',
+              200: '#DCD1EE',
+              500: '#8E74C4',
+              600: '#7459AE',
+            },
+            butter: {
+              50: '#FFFDF0',
+              100: '#FFF8D6',
+              200: '#FDEFA8',
+              500: '#D9A726',
+            },
+            mint: {
+              50: '#F2FBF6',
+              100: '#E2F5EA',
+              200: '#C5E9D5',
+              500: '#49A378',
+              600: '#378761',
+            },
+            plum: {
+              900: '#2D2638',
+              700: '#473E56',
+              600: '#5A5168',
+              400: '#8C829B',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(45, 38, 56, 0.06), 0 4px 12px -2px rgba(45, 38, 56, 0.03)',
+            'soft-lg': '0 20px 45px -10px rgba(45, 38, 56, 0.09), 0 8px 20px -4px rgba(45, 38, 56, 0.04)',
+            'pastel-pink': '0 12px 28px -6px rgba(229, 115, 147, 0.25)',
+            'pastel-mint': '0 12px 28px -6px rgba(73, 163, 120, 0.22)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom subtle animations and decorative styling */
+    body {
+      background-color: #FFFDF9;
+      color: #2D2638;
+      overflow-x: hidden;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(7px) rotate(-3deg); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .animate-float-reverse {
+      animation: floatReverse 6.5s ease-in-out infinite;
+    }
+
+    /* Subtle repeating paw watermark pattern */
+    .paw-pattern-bg {
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%232D2638' fill-opacity='0.025'%3E%3Ccircle cx='22' cy='24' r='3.5'/%3E%3Ccircle cx='31' cy='19' r='3.5'/%3E%3Ccircle cx='41' cy='21' r='3.5'/%3E%3Ccircle cx='47' cy='29' r='3.5'/%3E%3Cpath d='M34 28c-6 0-11 4.5-11 9.5 0 3.2 2.4 5 5.5 5 2 0 3.7-.8 5.5-.8s3.5.8 5.5.8c3.1 0 5.5-1.8 5.5-5 0-5-5-9.5-11-9.5z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Organic soft blob frame for hero photo */
+    .organic-frame {
+      border-radius: 42% 58% 52% 48% / 46% 42% 58% 54%;
+    }
+
+    /* Scroll reveal utility */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFDF9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DCD1EE;
+      border-radius: 999px;
+      border: 2px solid #FFFDF9;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C4B2E3;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-blush-100 selection:text-plum-900">
+
+  <!-- ===================================================================== -->
+  <!-- TOP CONCEPT NOTICE BAR                                                -->
+  <!-- ===================================================================== -->
+  <div class="bg-lavender-100 text-plum-700 text-xs sm:text-sm py-2 px-4 text-center border-b border-lavender-200/70">
+    <span class="inline-flex items-center gap-1.5 font-medium">
+      <svg class="w-4 h-4 text-lavender-600 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+      <span><strong>Pawfect Home</strong> — Illustrative Animal Welfare NGO Concept &bull; Tagline: <em>"Every Paw Deserves Love."</em></span>
+    </span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY NAVIGATION BAR                                                 -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-blush-100/80 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blush-100 via-lavender-100 to-butter-100 border border-blush-200/80 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <!-- Custom Paw-Heart SVG Emblem -->
+            <svg class="w-6 h-6 text-blush-600" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="8.5" cy="11.5" r="2.6" fill="currentColor"/>
+              <circle cx="13.5" cy="8.2" r="2.6" fill="currentColor"/>
+              <circle cx="19.2" cy="8.5" r="2.6" fill="currentColor"/>
+              <circle cx="23.8" cy="12.2" r="2.6" fill="currentColor"/>
+              <path d="M16 25.5C16 25.5 8.5 20.6 8.5 16.2C8.5 14.1 10.2 12.6 12.2 12.6C13.7 12.6 15.1 13.4 16 14.6C16.9 13.4 18.3 12.6 19.8 12.6C21.8 12.6 23.5 14.1 23.5 16.2C23.5 20.6 16 25.5 16 25.5Z" fill="#E57393"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-heading text-xl sm:text-2xl font-bold tracking-tight text-plum-900 block leading-none">
+              Pawfect <span class="text-blush-600">Home</span>
+            </span>
+            <span class="text-[11px] font-medium text-plum-600 tracking-wide">Every Paw Deserves Love.</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Main Navigation">
+          <a href="#home" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-plum-700 hover:text-blush-600 hover:bg-blush-50 transition-colors">Home</a>
+          <a href="#about" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-plum-700 hover:text-blush-600 hover:bg-blush-50 transition-colors">About Us</a>
+          <a href="#adopt" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-plum-700 hover:text-blush-600 hover:bg-blush-50 transition-colors">Adopt</a>
+          <a href="#services" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-plum-700 hover:text-blush-600 hover:bg-blush-50 transition-colors">Our Services</a>
+          <a href="#get-involved" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-plum-700 hover:text-blush-600 hover:bg-blush-50 transition-colors">Get Involved</a>
+          <a href="#stories" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-plum-700 hover:text-blush-600 hover:bg-blush-50 transition-colors">Stories</a>
+          <a href="#contact" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-plum-700 hover:text-blush-600 hover:bg-blush-50 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop Donate Pill & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="#donate" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blush-500 hover:bg-blush-600 text-white font-heading font-semibold text-sm shadow-pastel-pink transition-all hover:-translate-y-0.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span>Donate</span>
+          </a>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden p-3 rounded-2xl bg-blush-50 text-plum-900 hover:bg-blush-100 focus:outline-none focus:ring-2 focus:ring-blush-500 transition-colors" aria-label="Toggle Menu">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-blush-100 px-4 pt-3 pb-6 shadow-soft-lg">
+      <div class="flex flex-col space-y-1.5">
+        <a href="#home" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-plum-800 hover:bg-blush-50 hover:text-blush-600">Home</a>
+        <a href="#about" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-plum-800 hover:bg-blush-50 hover:text-blush-600">About Us</a>
+        <a href="#adopt" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-plum-800 hover:bg-blush-50 hover:text-blush-600">Adopt a Friend</a>
+        <a href="#services" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-plum-800 hover:bg-blush-50 hover:text-blush-600">Our Services</a>
+        <a href="#get-involved" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-plum-800 hover:bg-blush-50 hover:text-blush-600">Get Involved</a>
+        <a href="#stories" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-plum-800 hover:bg-blush-50 hover:text-blush-600">Success Stories</a>
+        <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-plum-800 hover:bg-blush-50 hover:text-blush-600">Contact</a>
+        <div class="pt-2">
+          <a href="#donate" class="mobile-nav-link flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl bg-blush-500 text-white font-heading font-semibold text-base shadow-pastel-pink">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span>Support &amp; Donate Info</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- 1. HOME PAGE — HERO & INTRODUCTORY SECTION                          -->
+    <!-- =================================================================== -->
+    <section id="home" class="relative overflow-hidden paw-pattern-bg pt-10 pb-20 lg:pt-16 lg:pb-28">
+      <!-- Soft Decorative Pastel Blobs -->
+      <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blush-100/70 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-28 -right-24 w-96 h-96 rounded-full bg-lavender-100/80 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-10 left-1/3 w-72 h-72 rounded-full bg-mint-100/60 blur-3xl"></div>
+
+      <!-- Floating Decorative SVGs (Flowers, Hearts, Paws) -->
+      <svg class="hidden md:block pointer-events-none absolute top-16 left-[8%] w-9 h-9 text-butter-500/60 animate-float-slow" viewBox="0 0 36 36" fill="currentColor">
+        <circle cx="18" cy="18" r="4.5" fill="#E57393"/>
+        <circle cx="18" cy="9" r="5" />
+        <circle cx="26.5" cy="15.2" r="5" />
+        <circle cx="23.2" cy="25.2" r="5" />
+        <circle cx="12.8" cy="25.2" r="5" />
+        <circle cx="9.5" cy="15.2" r="5" />
+      </svg>
+
+      <svg class="hidden md:block pointer-events-none absolute bottom-28 right-[6%] w-10 h-10 text-lavender-500/40 animate-float-reverse" viewBox="0 0 32 32" fill="currentColor">
+        <path d="M16 27s-9.5-6.2-9.5-12.5C6.5 11.2 9.1 8.8 12.2 8.8c1.9 0 3.6.9 3.8 2.4.2-1.5 1.9-2.4 3.8-2.4 3.1 0 5.7 2.4 5.7 5.7C25.5 20.8 16 27 16 27z"/>
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Column: Hero Copy & CTAs -->
+          <div class="lg:col-span-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-butter-100 border border-butter-200 text-plum-900 font-semibold text-xs sm:text-sm mb-6 shadow-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-blush-500 animate-pulse"></span>
+              <span>Every Paw Deserves Love.</span>
+            </div>
+
+            <h1 class="font-heading text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-plum-900 leading-[1.13] tracking-tight mb-6">
+              Little Paws, Big Dreams, <span class="text-transparent bg-clip-text bg-gradient-to-r from-blush-600 via-lavender-600 to-mint-600">Brighter Tomorrows.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-plum-600 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
+              Welcome to <strong class="text-plum-900 font-semibold">Pawfect Home</strong>—a compassionate animal welfare initiative dedicated to rescuing abandoned companion animals, nurturing them back to health in warm shelter spaces, and uniting every gentle soul with a responsible, loving family.
+            </p>
+
+            <!-- Two Prominent Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+              <a href="#adopt" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-blush-500 hover:bg-blush-600 text-white font-heading font-semibold text-base sm:text-lg shadow-pastel-pink transition-all hover:-translate-y-0.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="6.5" cy="9.5" r="2"/>
+                  <circle cx="10.2" cy="6.8" r="2"/>
+                  <circle cx="14.5" cy="7" r="2"/>
+                  <circle cx="17.8" cy="10" r="2"/>
+                  <path d="M12 12c-3.2 0-6 2.3-6 5 0 1.8 1.4 3 3.2 3 1.1 0 2-.5 2.8-.5s1.7.5 2.8.5c1.8 0 3.2-1.2 3.2-3 0-2.7-2.8-5-6-5z"/>
+                </svg>
+                <span>Adopt a Friend</span>
+              </a>
+
+              <a href="#get-involved" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-white hover:bg-lavender-50 text-plum-900 border-2 border-lavender-200 font-heading font-semibold text-base sm:text-lg shadow-soft transition-all hover:-translate-y-0.5">
+                <svg class="w-5 h-5 text-lavender-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+                <span>Help Us Make a Difference</span>
+              </a>
+            </div>
+
+            <!-- Trust & Tagline Mini Badges -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs sm:text-sm text-plum-600 font-medium">
+              <span class="inline-flex items-center gap-1.5 bg-mint-100/80 text-plum-900 px-3.5 py-1.5 rounded-full">
+                <svg class="w-4 h-4 text-mint-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Compassionate Shelter Care
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-lavender-100/80 text-plum-900 px-3.5 py-1.5 rounded-full">
+                <svg class="w-4 h-4 text-lavender-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Responsible Rehoming
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Rescued Puppy & Kitten Framed Showcase -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative max-w-lg mx-auto">
+              <!-- Decorative Pastel Backdrop Shape -->
+              <div class="absolute -inset-4 bg-gradient-to-tr from-blush-100 via-butter-100 to-mint-100 organic-frame rotate-3 opacity-90"></div>
+              <div class="absolute -inset-2 bg-lavender-100/80 organic-frame -rotate-2"></div>
+
+              <!-- Main Puppy & Kitten Photo Container -->
+              <div class="relative overflow-hidden rounded-[2.25rem] border-4 border-white shadow-soft-lg bg-blush-50 aspect-[4/3]">
+                <img
+                  src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=1000&q=80"
+                  alt="Cute rescued puppy and kitten resting happily together"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                  onerror="handleImageFallback(this, 'Rescued Puppy & Kitten Friends')"
+                />
+                <!-- Subtle Bottom Gradient Caption -->
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum-900/65 via-plum-900/20 to-transparent p-5 text-white">
+                  <p class="font-heading text-sm sm:text-base font-semibold">Safe, warm, and ready for a second chance</p>
+                  <p class="text-xs text-white/85">Every rescue receives gentle medical care, nutrition &amp; socialization.</p>
+                </div>
+              </div>
+
+              <!-- Floating Top-Left Pill -->
+              <div class="hidden sm:flex items-center gap-3 absolute -top-5 -left-6 bg-white/95 backdrop-blur-sm px-4 py-3 rounded-2xl shadow-soft border border-blush-100 animate-float-slow">
+                <div class="w-10 h-10 rounded-xl bg-mint-100 text-mint-600 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-heading text-sm font-bold text-plum-900">100% Heart-Led</p>
+                  <p class="text-xs text-plum-600">Community-powered care</p>
+                </div>
+              </div>
+
+              <!-- Floating Bottom-Right Pill -->
+              <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 -right-5 bg-white/95 backdrop-blur-sm px-4 py-3 rounded-2xl shadow-soft border border-lavender-100 animate-float-reverse">
+                <div class="w-10 h-10 rounded-xl bg-butter-100 text-butter-500 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-heading text-sm font-bold text-plum-900">Forever Homes</p>
+                  <p class="text-xs text-plum-600">Thoughtful family matching</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Small Introductory Pillar Strip Explaining the Organisation -->
+        <div class="mt-16 lg:mt-20 bg-white/90 backdrop-blur-sm rounded-[2rem] p-6 sm:p-8 lg:p-10 shadow-soft border border-blush-100/90 reveal-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-blush-600 bg-blush-50 px-3 py-1 rounded-full mb-2">Who We Are</span>
+              <h2 class="font-heading text-2xl sm:text-3xl font-bold text-plum-900 mb-3">A Gentle Safe Haven for Forgotten Paws</h2>
+              <p class="text-sm sm:text-base text-plum-600 leading-relaxed">
+                Pawfect Home bridges the gap between vulnerable street or abandoned animals and caring households. Through rescue coordination, cozy foster sanctuaries, and public education, we ensure every animal is treated with dignity.
+              </p>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-5 rounded-2xl bg-blush-50/80 border border-blush-100">
+                <div class="w-10 h-10 rounded-xl bg-white text-blush-600 flex items-center justify-center mb-3 shadow-sm font-heading font-bold">01</div>
+                <h3 class="font-heading text-base font-bold text-plum-900 mb-1">Rescue &amp; Shelter</h3>
+                <p class="text-xs text-plum-600 leading-relaxed">Safe intake, clean bedding, and immediate comfort for displaced dogs and cats.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-lavender-50/80 border border-lavender-100">
+                <div class="w-10 h-10 rounded-xl bg-white text-lavender-600 flex items-center justify-center mb-3 shadow-sm font-heading font-bold">02</div>
+                <h3 class="font-heading text-base font-bold text-plum-900 mb-1">Healing &amp; Trust</h3>
+                <p class="text-xs text-plum-600 leading-relaxed">Patient emotional recovery, gentle enrichment, and veterinary wellness checkups.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-mint-50/80 border border-mint-100">
+                <div class="w-10 h-10 rounded-xl bg-white text-mint-600 flex items-center justify-center mb-3 shadow-sm font-heading font-bold">03</div>
+                <h3 class="font-heading text-base font-bold text-plum-900 mb-1">Loving Adoptions</h3>
+                <p class="text-xs text-plum-600 leading-relaxed">Guided matchmaking so pets and adopters thrive together for a lifetime.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Curved Section Divider -->
+      <div class="absolute bottom-0 inset-x-0 overflow-hidden leading-none pointer-events-none">
+        <svg class="w-full h-8 sm:h-12 text-lavender-50" viewBox="0 0 1440 74" preserveAspectRatio="none" fill="currentColor">
+          <path d="M0,32 C360,84 1080,-20 1440,32 L1440,74 L0,74 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. ABOUT US                                                         -->
+    <!-- =================================================================== -->
+    <section id="about" class="relative bg-lavender-50/80 py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal-section">
+          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-lavender-600 font-semibold text-xs sm:text-sm shadow-sm border border-lavender-100 mb-4">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            About Pawfect Home
+          </span>
+          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-plum-900 mb-4">
+            Built on Kindness, Guided by <span class="text-lavender-600">Compassion</span>
+          </h2>
+          <p class="text-base sm:text-lg text-plum-600 leading-relaxed">
+            Every tail wag and gentle purr reminds us why communities flourish when we protect our most vulnerable four-legged neighbors.
+          </p>
+        </div>
+
+        <!-- Story + Illustration Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16 reveal-section">
+          <!-- Custom Cute Shelter & Pet Illustration Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-[2rem] p-6 sm:p-8 shadow-soft border border-lavender-100 relative overflow-hidden">
+              <div class="aspect-[4/3] rounded-2xl overflow-hidden mb-5 bg-butter-50 relative">
+                <img
+                  src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80"
+                  alt="Two joyful rescued dogs running outdoors in sunshine"
+                  class="w-full h-full object-cover"
+                  onerror="handleImageFallback(this, 'Joyful Rescued Companions')"
+                />
+              </div>
+              <!-- Cute Custom SVG Banner Illustration -->
+              <div class="flex items-center justify-between gap-4 bg-butter-100/70 rounded-2xl p-4 border border-butter-200/70">
+                <div class="flex items-center gap-3">
+                  <svg class="w-11 h-11 shrink-0" viewBox="0 0 48 48" fill="none">
+                    <rect width="48" height="48" rx="14" fill="#FFFFFF"/>
+                    <path d="M24 10L10 22h4v14h20V22h4L24 10z" fill="#FCE7EC" stroke="#E57393" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M24 28.5s-4.5-3-4.5-6c0-1.6 1.2-2.8 2.7-2.8.9 0 1.6.5 1.8 1.2.2-.7.9-1.2 1.8-1.2 1.5 0 2.7 1.2 2.7 2.8 0 3-4.5 6-4.5 6z" fill="#E57393"/>
+                  </svg>
+                  <div>
+                    <p class="font-heading text-sm font-bold text-plum-900">Sanctuary &amp; Foster Network</p>
+                    <p class="text-xs text-plum-600">Warm spaces designed to reduce stress &amp; build trust.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Our Story Narrative -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-white rounded-[2rem] p-7 sm:p-9 shadow-soft border border-lavender-100">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="w-10 h-10 rounded-2xl bg-blush-100 text-blush-600 flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                  </svg>
+                </span>
+                <h3 class="font-heading text-2xl font-bold text-plum-900">Our Story</h3>
+              </div>
+              <p class="text-plum-600 leading-relaxed mb-4">
+                Pawfect Home began with a simple neighborhood promise: no frightened puppy or shivering stray kitten should ever be left unseen on the margins of our streets. What started as a small circle of animal lovers offering temporary foster rooms and warm meals grew into a holistic welfare initiative.
+              </p>
+              <p class="text-plum-600 leading-relaxed">
+                Today, Pawfect Home champions a culture of empathy—combining hands-on rescue and shelter care with community awareness so fewer animals experience abandonment in the first place.
+              </p>
+            </div>
+
+            <!-- Mission & Vision Twin Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="bg-mint-50 rounded-[1.75rem] p-6 border border-mint-200/80 shadow-soft">
+                <div class="w-11 h-11 rounded-2xl bg-white text-mint-600 flex items-center justify-center mb-4 shadow-sm">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3"/>
+                  </svg>
+                </div>
+                <h4 class="font-heading text-xl font-bold text-plum-900 mb-2">Our Mission</h4>
+                <p class="text-sm text-plum-600 leading-relaxed">
+                  To rescue abandoned and vulnerable companion animals, provide nourishing shelter and rehabilitation, and promote ethical, lifelong pet adoption.
+                </p>
+              </div>
+
+              <div class="bg-butter-50 rounded-[1.75rem] p-6 border border-butter-200/90 shadow-soft">
+                <div class="w-11 h-11 rounded-2xl bg-white text-butter-500 flex items-center justify-center mb-4 shadow-sm">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 7.05L5.636 5.636m12.728 0l-1.414 1.414M7.05 16.95l-1.414 1.414"/>
+                    <circle cx="12" cy="12" r="4"/>
+                  </svg>
+                </div>
+                <h4 class="font-heading text-xl font-bold text-plum-900 mb-2">Our Vision</h4>
+                <p class="text-sm text-plum-600 leading-relaxed">
+                  A compassionate society where every companion animal is cherished, protected from neglect, and welcomed into a safe, loving home.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why Animal Welfare Matters & Our Commitment -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal-section">
+          <div class="bg-white rounded-[2rem] p-7 sm:p-8 shadow-soft border border-blush-100 flex flex-col sm:flex-row gap-5 items-start">
+            <div class="w-14 h-14 rounded-2xl bg-blush-100 text-blush-600 flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-heading text-xl font-bold text-plum-900 mb-2">Why Animal Welfare Matters</h3>
+              <p class="text-sm sm:text-base text-plum-600 leading-relaxed">
+                Companion animals feel joy, fear, loyalty, and pain just as deeply as we do. Protecting them fosters healthier, kinder neighborhoods, reduces preventable stray suffering, and teaches future generations empathy and responsibility.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-[2rem] p-7 sm:p-8 shadow-soft border border-mint-100 flex flex-col sm:flex-row gap-5 items-start">
+            <div class="w-14 h-14 rounded-2xl bg-mint-100 text-mint-600 flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-heading text-xl font-bold text-plum-900 mb-2">Our Commitment to Vulnerable Animals</h3>
+              <p class="text-sm sm:text-base text-plum-600 leading-relaxed">
+                We prioritize senior pets, timid rescues, and orphaned puppies and kittens who need extra patience. Every animal in our care receives individualized attention, gentle socialization, and transparent adopter counseling.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Wave Divider -->
+      <div class="absolute bottom-0 inset-x-0 overflow-hidden leading-none pointer-events-none">
+        <svg class="w-full h-8 sm:h-12 text-cream" viewBox="0 0 1440 74" preserveAspectRatio="none" fill="currentColor">
+          <path d="M0,48 C480,-10 960,84 1440,24 L1440,74 L0,74 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. ADOPT A PET — INTERACTIVE SAMPLE GALLERY                         -->
+    <!-- =================================================================== -->
+    <section id="adopt" class="relative py-20 lg:py-28 paw-pattern-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-10 reveal-section">
+          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blush-100 text-blush-600 font-semibold text-xs sm:text-sm mb-4">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><circle cx="7" cy="9" r="2"/><circle cx="11" cy="6.5" r="2"/><circle cx="15" cy="7" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12.5 12c-3.2 0-6 2.3-6 5 0 1.8 1.4 3 3.2 3 1.1 0 2-.5 2.8-.5s1.7.5 2.8.5c1.8 0 3.2-1.2 3.2-3 0-2.7-2.8-5-6-5z"/></svg>
+            Adopt a Friend
+          </span>
+          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-plum-900 mb-4">
+            Meet Our Lovely <span class="text-blush-600">Sample Friends</span>
+          </h2>
+          <p class="text-base sm:text-lg text-plum-600 leading-relaxed mb-6">
+            Explore how Pawfect Home showcases rescued dogs and cats waiting for loving families. Click <strong>"Meet Me"</strong> on any profile to view their full personality card.
+          </p>
+
+          <!-- Clear Fictional Sample Disclaimer Pill -->
+          <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-butter-100 border border-butter-200 text-plum-900 text-xs sm:text-sm font-medium shadow-sm">
+            <svg class="w-4 h-4 text-butter-500 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+            <span><strong>Illustrative Sample Profiles:</strong> The pets below are fictional examples created to demonstrate Pawfect Home's adoption gallery.</span>
+          </div>
+        </div>
+
+        <!-- Interactive Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-12 reveal-section" role="tablist" aria-label="Filter sample pets">
+          <button type="button" data-filter="all" class="pet-filter-btn active px-6 py-2.5 rounded-full font-heading font-semibold text-sm transition-all bg-plum-900 text-white shadow-soft">
+            All Sample Friends (6)
+          </button>
+          <button type="button" data-filter="Dog" class="pet-filter-btn px-6 py-2.5 rounded-full font-heading font-semibold text-sm transition-all bg-white text-plum-700 hover:bg-blush-50 border border-blush-100">
+            Dogs (3)
+          </button>
+          <button type="button" data-filter="Cat" class="pet-filter-btn px-6 py-2.5 rounded-full font-heading font-semibold text-sm transition-all bg-white text-plum-700 hover:bg-lavender-50 border border-lavender-100">
+            Cats (3)
+          </button>
+        </div>
+
+        <!-- Adoption Profiles Grid (Populated via JS for rich interactivity) -->
+        <div id="adoption-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Cards rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. OUR SERVICES                                                     -->
+    <!-- =================================================================== -->
+    <section id="services" class="relative bg-mint-50/70 py-20 lg:py-28">
+      <!-- Top Wave Divider -->
+      <div class="absolute top-0 inset-x-0 overflow-hidden leading-none pointer-events-none rotate-180">
+        <svg class="w-full h-8 sm:h-12 text-cream" viewBox="0 0 1440 74" preserveAspectRatio="none" fill="currentColor">
+          <path d="M0,48 C480,-10 960,84 1440,24 L1440,74 L0,74 Z"/>
+        </svg>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal-section">
+          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-mint-600 font-semibold text-xs sm:text-sm shadow-sm border border-mint-200 mb-4">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            How We Care
+          </span>
+          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-plum-900 mb-4">
+            Our Holistic <span class="text-mint-600">Welfare Services</span>
+          </h2>
+          <p class="text-base sm:text-lg text-plum-600 leading-relaxed">
+            From urgent rescue response to community education, every programme is thoughtfully designed to nurture lasting bonds between people and animals.
+          </p>
+        </div>
+
+        <!-- 6 Service Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 reveal-section">
+
+          <!-- Service 1: Animal Rescue and Rehabilitation -->
+          <article class="bg-white rounded-[2rem] p-7 shadow-soft border border-blush-100 hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+            <div class="w-14 h-14 rounded-2xl bg-blush-100 text-blush-600 flex items-center justify-center mb-5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl font-bold text-plum-900 mb-2.5">Animal Rescue &amp; Rehabilitation</h3>
+            <p class="text-sm sm:text-base text-plum-600 leading-relaxed flex-grow">
+              Compassionate outreach to bring abandoned, lost, or distressed dogs and cats into calm, hygienic shelter spaces where physical healing and emotional trust begin.
+            </p>
+            <div class="mt-5 pt-4 border-t border-blush-50 flex items-center gap-2 text-xs font-semibold text-blush-600">
+              <span>Safe Sanctuary &bull; Gentle Recovery</span>
+            </div>
+          </article>
+
+          <!-- Service 2: Pet Adoption and Rehoming -->
+          <article class="bg-white rounded-[2rem] p-7 shadow-soft border border-lavender-100 hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+            <div class="w-14 h-14 rounded-2xl bg-lavender-100 text-lavender-600 flex items-center justify-center mb-5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl font-bold text-plum-900 mb-2.5">Pet Adoption &amp; Rehoming</h3>
+            <p class="text-sm sm:text-base text-plum-600 leading-relaxed flex-grow">
+              Thoughtful personality assessments and family compatibility conversations that match each pet's temperament and energy level with an attentive forever home.
+            </p>
+            <div class="mt-5 pt-4 border-t border-lavender-50 flex items-center gap-2 text-xs font-semibold text-lavender-600">
+              <span>Guided Matchmaking &bull; Post-Adoption Tips</span>
+            </div>
+          </article>
+
+          <!-- Service 3: Feeding and Community Care -->
+          <article class="bg-white rounded-[2rem] p-7 shadow-soft border border-butter-200 hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+            <div class="w-14 h-14 rounded-2xl bg-butter-100 text-butter-500 flex items-center justify-center mb-5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 15h16l-1.5 5h-13L4 15zm4-4c0-2 1.5-3.5 4-3.5s4 1.5 4 3.5"/>
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl font-bold text-plum-900 mb-2.5">Feeding &amp; Community Care</h3>
+            <p class="text-sm sm:text-base text-plum-600 leading-relaxed flex-grow">
+              Coordinated neighborhood feeding routes providing nutritious meals, clean water bowls, and seasonal weather shelter for community animals.
+            </p>
+            <div class="mt-5 pt-4 border-t border-butter-100 flex items-center gap-2 text-xs font-semibold text-butter-500">
+              <span>Nutritious Meals &bull; Clean Hydration</span>
+            </div>
+          </article>
+
+          <!-- Service 4: Veterinary Care Awareness -->
+          <article class="bg-white rounded-[2rem] p-7 shadow-soft border border-mint-200 hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+            <div class="w-14 h-14 rounded-2xl bg-mint-100 text-mint-600 flex items-center justify-center mb-5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl font-bold text-plum-900 mb-2.5">Veterinary Care Awareness</h3>
+            <p class="text-sm sm:text-base text-plum-600 leading-relaxed flex-grow">
+              Educational guidance on preventive vaccinations, parasite protection, nutrition, and humane sterilization to keep both shelter and family pets thriving.
+            </p>
+            <div class="mt-5 pt-4 border-t border-mint-50 flex items-center gap-2 text-xs font-semibold text-mint-600">
+              <span>Preventive Wellness &bull; Health Literacy</span>
+            </div>
+          </article>
+
+          <!-- Service 5: Animal Welfare Education -->
+          <article class="bg-white rounded-[2rem] p-7 shadow-soft border border-blush-100 hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+            <div class="w-14 h-14 rounded-2xl bg-blush-100 text-blush-600 flex items-center justify-center mb-5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl font-bold text-plum-900 mb-2.5">Animal Welfare Education</h3>
+            <p class="text-sm sm:text-base text-plum-600 leading-relaxed flex-grow">
+              Interactive workshops for schools, youth groups, and families teaching gentle pet body language, kindness, and lifelong companion responsibility.
+            </p>
+            <div class="mt-5 pt-4 border-t border-blush-50 flex items-center gap-2 text-xs font-semibold text-blush-600">
+              <span>School Talks &bull; Humane Empathy</span>
+            </div>
+          </article>
+
+          <!-- Service 6: Volunteer Programmes -->
+          <article class="bg-white rounded-[2rem] p-7 shadow-soft border border-lavender-100 hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+            <div class="w-14 h-14 rounded-2xl bg-lavender-100 text-lavender-600 flex items-center justify-center mb-5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl font-bold text-plum-900 mb-2.5">Volunteer Programmes</h3>
+            <p class="text-sm sm:text-base text-plum-600 leading-relaxed flex-grow">
+              Structured weekend and weekday roles in dog walking, kitten socialization, shelter tidying, foster hosting, and community adoption drives.
+            </p>
+            <div class="mt-5 pt-4 border-t border-lavender-50 flex items-center gap-2 text-xs font-semibold text-lavender-600">
+              <span>Hands-On Care &bull; Foster Pathways</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Bottom Wave Divider -->
+      <div class="absolute bottom-0 inset-x-0 overflow-hidden leading-none pointer-events-none">
+        <svg class="w-full h-8 sm:h-12 text-cream" viewBox="0 0 1440 74" preserveAspectRatio="none" fill="currentColor">
+          <path d="M0,24 C360,84 1080,-16 1440,42 L1440,74 L0,74 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. GET INVOLVED                                                     -->
+    <!-- =================================================================== -->
+    <section id="get-involved" class="relative py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal-section">
+          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-butter-100 text-plum-900 font-semibold text-xs sm:text-sm border border-butter-200 mb-4">
+            <svg class="w-4 h-4 text-butter-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            Be Part of the Change
+          </span>
+          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-plum-900 mb-4">
+            Five Meaningful Ways to <span class="text-blush-600">Get Involved</span>
+          </h2>
+          <p class="text-base sm:text-lg text-plum-600 leading-relaxed">
+            Whether you have an hour on weekends, space in your home, or a voice in your community, every small act ripples into brighter tomorrows for animals.
+          </p>
+        </div>
+
+        <!-- 5 Contribution Cards (Top row 3, Bottom row 2 centered) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-7 reveal-section">
+
+          <!-- 1. Volunteering -->
+          <div class="lg:col-span-2 bg-blush-50/75 rounded-[2rem] p-7 border border-blush-100 shadow-soft flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white text-blush-600 shadow-sm mb-5 font-heading font-bold text-lg">01</div>
+              <h3 class="font-heading text-xl font-bold text-plum-900 mb-2.5">Volunteering</h3>
+              <p class="text-sm text-plum-600 leading-relaxed mb-6">
+                Lend a gentle hand at our shelter—help with morning walks, grooming, playtime enrichment, or administrative event coordination.
+              </p>
+            </div>
+            <a href="mailto:gargisaxena066@gmail.com?subject=Volunteering%20Enquiry%20-%20Pawfect%20Home&body=Hi%20Pawfect%20Home%20team!%20I%20would%20love%20to%20learn%20more%20about%20volunteering%20opportunities." class="w-full inline-flex items-center justify-center py-3 px-5 rounded-full bg-blush-500 hover:bg-blush-600 text-white font-heading font-semibold text-sm transition-all shadow-sm hover:-translate-y-0.5">
+              Email to Volunteer
+            </a>
+          </div>
+
+          <!-- 2. Responsible Adoption -->
+          <div class="lg:col-span-2 bg-lavender-50/85 rounded-[2rem] p-7 border border-lavender-100 shadow-soft flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white text-lavender-600 shadow-sm mb-5 font-heading font-bold text-lg">02</div>
+              <h3 class="font-heading text-xl font-bold text-plum-900 mb-2.5">Responsible Adoption</h3>
+              <p class="text-sm text-plum-600 leading-relaxed mb-6">
+                Open your heart and home to a rescued companion. Commit to patience, preventive veterinary care, and a lifetime of affection.
+              </p>
+            </div>
+            <a href="#adopt" class="w-full inline-flex items-center justify-center py-3 px-5 rounded-full bg-lavender-500 hover:bg-lavender-600 text-white font-heading font-semibold text-sm transition-all shadow-sm hover:-translate-y-0.5">
+              Explore Sample Pets
+            </a>
+          </div>
+
+          <!-- 3. Supporting Animal Care -->
+          <div class="lg:col-span-2 bg-mint-50/85 rounded-[2rem] p-7 border border-mint-200/80 shadow-soft flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white text-mint-600 shadow-sm mb-5 font-heading font-bold text-lg">03</div>
+              <h3 class="font-heading text-xl font-bold text-plum-900 mb-2.5">Supporting Animal Care</h3>
+              <p class="text-sm text-plum-600 leading-relaxed mb-6">
+                Contribute pet food supplies, cozy blankets, enrichment toys, or sponsor essential shelter wellness essentials.
+              </p>
+            </div>
+            <a href="#donate" class="w-full inline-flex items-center justify-center py-3 px-5 rounded-full bg-mint-500 hover:bg-mint-600 text-white font-heading font-semibold text-sm transition-all shadow-sm hover:-translate-y-0.5">
+              View Care Support Info
+            </a>
+          </div>
+
+          <!-- 4. Awareness Campaigns -->
+          <div class="lg:col-span-3 bg-butter-50/90 rounded-[2rem] p-7 border border-butter-200 shadow-soft flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white text-butter-500 shadow-sm mb-5 font-heading font-bold text-lg">04</div>
+              <h3 class="font-heading text-xl font-bold text-plum-900 mb-2.5">Awareness Campaigns</h3>
+              <p class="text-sm text-plum-600 leading-relaxed mb-6">
+                Amplify "Adopt, Don't Shop" messaging, share pet care guides, and help educate neighbors on humane coexistence with street animals.
+              </p>
+            </div>
+            <a href="mailto:gargisaxena066@gmail.com?subject=Awareness%20Campaign%20Partnership%20-%20Pawfect%20Home&body=Hello!%20I%20would%20like%20to%20collaborate%20on%20or%20share%20Pawfect%20Home%20awareness%20materials." class="w-full sm:w-auto self-start inline-flex items-center justify-center py-3 px-6 rounded-full bg-plum-900 hover:bg-plum-700 text-white font-heading font-semibold text-sm transition-all shadow-sm hover:-translate-y-0.5">
+              Join Awareness Drive
+            </a>
+          </div>
+
+          <!-- 5. Community Participation -->
+          <div class="lg:col-span-3 bg-white rounded-[2rem] p-7 border border-blush-200/80 shadow-soft flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blush-100 text-blush-600 shadow-sm mb-5 font-heading font-bold text-lg">05</div>
+              <h3 class="font-heading text-xl font-bold text-plum-900 mb-2.5">Community Participation</h3>
+              <p class="text-sm text-plum-600 leading-relaxed mb-6">
+                Host a school kindness session, organize a neighborhood supply collection, or partner with your local club to champion animal welfare.
+              </p>
+            </div>
+            <a href="mailto:gargisaxena066@gmail.com?subject=Community%20Participation%20-%20Pawfect%20Home&body=Hi%20Pawfect%20Home!%20Our%20group%20would%20like%20to%20host%20a%20community%20initiative%20for%20animal%20welfare." class="w-full sm:w-auto self-start inline-flex items-center justify-center py-3 px-6 rounded-full bg-blush-100 hover:bg-blush-200 text-plum-900 font-heading font-semibold text-sm transition-all hover:-translate-y-0.5">
+              Start a Community Activity
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. SUCCESS STORIES (ILLUSTRATIVE STORIES)                           -->
+    <!-- =================================================================== -->
+    <section id="stories" class="relative bg-blush-50/75 py-20 lg:py-28">
+      <!-- Top Wave Divider -->
+      <div class="absolute top-0 inset-x-0 overflow-hidden leading-none pointer-events-none rotate-180">
+        <svg class="w-full h-8 sm:h-12 text-cream" viewBox="0 0 1440 74" preserveAspectRatio="none" fill="currentColor">
+          <path d="M0,32 C360,84 1080,-20 1440,32 L1440,74 L0,74 Z"/>
+        </svg>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal-section">
+          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-blush-600 font-semibold text-xs sm:text-sm shadow-sm border border-blush-100 mb-4">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            Happy Tails &amp; Purrs
+          </span>
+          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-plum-900 mb-4">
+            Illustrative <span class="text-blush-600">Success Stories</span>
+          </h2>
+          <p class="text-base sm:text-lg text-plum-600 leading-relaxed mb-5">
+            Heartwarming examples showing the journey from lonely beginnings to joyful living rooms.
+          </p>
+          <span class="inline-block px-4 py-1.5 rounded-full bg-lavender-100 text-plum-900 text-xs font-semibold border border-lavender-200">
+            Note: Fictional, illustrative storytelling examples representing our mission
+          </span>
+        </div>
+
+        <!-- 3 Illustrative Story Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 reveal-section">
+
+          <!-- Story 1 -->
+          <article class="bg-white rounded-[2rem] overflow-hidden shadow-soft border border-blush-100 flex flex-col">
+            <div class="relative h-60 overflow-hidden bg-blush-100">
+              <img
+                src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=800&q=80"
+                alt="Happy golden puppy smiling in a sunny garden"
+                class="w-full h-full object-cover"
+                onerror="handleImageFallback(this, 'Illustrative Story: Sunny')"
+              />
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-plum-900 text-xs font-bold shadow-sm">
+                Illustrative Story
+              </span>
+            </div>
+            <div class="p-7 flex-grow flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="font-heading text-xl font-bold text-plum-900">Sunny's Second Chance</h3>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-mint-100 text-mint-600">Rehomed</span>
+                </div>
+                <p class="text-sm text-plum-600 leading-relaxed mb-5">
+                  Found shivering beside a rainy bus stop as a shy pup, Sunny spent six weeks with a patient Pawfect Home foster family learning that gentle hands bring treats and belly rubs. Today, he greets every morning with joyful zoomies.
+                </p>
+              </div>
+              <blockquote class="p-4 rounded-2xl bg-blush-50/80 border border-blush-100 text-xs sm:text-sm text-plum-700 italic">
+                "Sunny filled our quiet apartment with laughter from day one. Adopting him was the best decision we ever made." — <span class="not-italic font-semibold text-plum-900">The Verma Family (Illustrative)</span>
+              </blockquote>
+            </div>
+          </article>
+
+          <!-- Story 2 -->
+          <article class="bg-white rounded-[2rem] overflow-hidden shadow-soft border border-lavender-100 flex flex-col">
+            <div class="relative h-60 overflow-hidden bg-lavender-100">
+              <img
+                src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80"
+                alt="Cozy tabby cat resting peacefully indoors"
+                class="w-full h-full object-cover"
+                onerror="handleImageFallback(this, 'Illustrative Story: Luna')"
+              />
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-plum-900 text-xs font-bold shadow-sm">
+                Illustrative Story
+              </span>
+            </div>
+            <div class="p-7 flex-grow flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="font-heading text-xl font-bold text-plum-900">Luna Finds Her Sunbeam</h3>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-lavender-100 text-lavender-600">Rehomed</span>
+                </div>
+                <p class="text-sm text-plum-600 leading-relaxed mb-5">
+                  Rescued from an abandoned warehouse corner, Luna was cautious around loud noises. With calm socialization and cozy blanket forts at our sanctuary, she blossomed into an affectionate lap companion who purrs on cue.
+                </p>
+              </div>
+              <blockquote class="p-4 rounded-2xl bg-lavender-50/80 border border-lavender-100 text-xs sm:text-sm text-plum-700 italic">
+                "Watching Luna curl up by the window every afternoon reminds us how transformative patience and kindness truly are." — <span class="not-italic font-semibold text-plum-900">Aarav &amp; Maya (Illustrative)</span>
+              </blockquote>
+            </div>
+          </article>
+
+          <!-- Story 3 -->
+          <article class="bg-white rounded-[2rem] overflow-hidden shadow-soft border border-mint-200 flex flex-col">
+            <div class="relative h-60 overflow-hidden bg-mint-100">
+              <img
+                src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=80"
+                alt="Cheerful rescued dog enjoying a cozy home"
+                class="w-full h-full object-cover"
+                onerror="handleImageFallback(this, 'Illustrative Story: Coco')"
+              />
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-plum-900 text-xs font-bold shadow-sm">
+                Illustrative Story
+              </span>
+            </div>
+            <div class="p-7 flex-grow flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="font-heading text-xl font-bold text-plum-900">Coco's Senior Glow</h3>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-butter-100 text-plum-900">Rehomed</span>
+                </div>
+                <p class="text-sm text-plum-600 leading-relaxed mb-5">
+                  Often overlooked because of his frosted muzzle, gentle seven-year-old Coco received tailored joint-friendly nutrition and warm care before meeting a retired teacher seeking a calm walking buddy.
+                </p>
+              </div>
+              <blockquote class="p-4 rounded-2xl bg-mint-50/80 border border-mint-100 text-xs sm:text-sm text-plum-700 italic">
+                "Senior pets have so much quiet wisdom and gratitude to give. Coco is my constant companion." — <span class="not-italic font-semibold text-plum-900">Mrs. Kulkarni (Illustrative)</span>
+              </blockquote>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Bottom Wave Divider -->
+      <div class="absolute bottom-0 inset-x-0 overflow-hidden leading-none pointer-events-none">
+        <svg class="w-full h-8 sm:h-12 text-cream" viewBox="0 0 1440 74" preserveAspectRatio="none" fill="currentColor">
+          <path d="M0,48 C480,-10 960,84 1440,24 L1440,74 L0,74 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. DONATE (TRANSPARENT PLACEHOLDER INFORMATION SECTION)             -->
+    <!-- =================================================================== -->
+    <section id="donate" class="relative py-20 lg:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal-section">
+        <div class="bg-gradient-to-br from-lavender-100/90 via-blush-100/80 to-butter-100/90 rounded-[2.5rem] p-8 sm:p-12 lg:p-14 shadow-soft-lg border border-white relative overflow-hidden">
+
+          <!-- Decorative Paw Watermark -->
+          <svg class="pointer-events-none absolute -right-10 -bottom-10 w-64 h-64 text-white/40" viewBox="0 0 100 100" fill="currentColor">
+            <circle cx="28" cy="34" r="8"/>
+            <circle cx="44" cy="24" r="8"/>
+            <circle cx="62" cy="26" r="8"/>
+            <circle cx="75" cy="38" r="8"/>
+            <path d="M50 44c-13 0-24 9.5-24 20.5 0 7 5.2 11 12 11 4.4 0 8-1.8 12-1.8s7.6 1.8 12 1.8c6.8 0 12-4 12-11 0-11-11-20.5-24-20.5z"/>
+          </svg>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Left Explanation -->
+            <div class="lg:col-span-7">
+              <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-blush-600 font-semibold text-xs sm:text-sm shadow-sm mb-4">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                Support Animal Welfare
+              </span>
+              <h2 class="font-heading text-3xl sm:text-4xl font-bold text-plum-900 mb-4">
+                How Contributions Nurture Every Rescued Paw
+              </h2>
+              <p class="text-base text-plum-700 leading-relaxed mb-6">
+                In a live animal welfare organisation, community generosity directly sustains daily care for abandoned dogs and cats while they await adoption. Contributions help fund:
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-4 border border-white shadow-sm">
+                  <p class="font-heading text-base font-bold text-plum-900 mb-1">Daily Nutrition</p>
+                  <p class="text-xs text-plum-600 leading-relaxed">Balanced puppy, kitten, and adult meals plus clean water bowls.</p>
+                </div>
+                <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-4 border border-white shadow-sm">
+                  <p class="font-heading text-base font-bold text-plum-900 mb-1">Medical Rehab</p>
+                  <p class="text-xs text-plum-600 leading-relaxed">Essential vaccinations, deworming, first-aid, and health checkups.</p>
+                </div>
+                <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-4 border border-white shadow-sm">
+                  <p class="font-heading text-base font-bold text-plum-900 mb-1">Cozy Shelter</p>
+                  <p class="text-xs text-plum-600 leading-relaxed">Warm washable bedding, hygiene supplies, and safe play spaces.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Verified Donation Placeholder Box (No Fake Payment Links or Bank Details) -->
+            <div class="lg:col-span-5">
+              <div class="bg-white rounded-[2rem] p-7 sm:p-8 shadow-soft border-2 border-dashed border-lavender-200 text-center">
+                <div class="w-14 h-14 rounded-2xl bg-lavender-100 text-lavender-600 flex items-center justify-center mx-auto mb-4">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                  </svg>
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full bg-butter-100 text-plum-900 text-xs font-bold mb-3">
+                  Verified Donation Placeholder
+                </span>
+                <h3 class="font-heading text-xl font-bold text-plum-900 mb-2">
+                  Official Donation Portal Placeholder
+                </h3>
+                <p class="text-sm text-plum-600 leading-relaxed mb-5">
+                  Pawfect Home is an illustrative NGO website concept. No live payment links, bank account numbers, or financial transactions are active on this page.
+                </p>
+                <div class="p-4 rounded-2xl bg-cream border border-lavender-100 text-xs text-plum-600 text-left space-y-1.5 mb-5">
+                  <p><strong class="text-plum-900">Registration Status:</strong> [Verified NGO Registration Placeholder]</p>
+                  <p><strong class="text-plum-900">Official Channel:</strong> [Verified Payment Gateway Placeholder]</p>
+                  <p><strong class="text-plum-900">In-Kind Supplies:</strong> Food, blankets &amp; bowls accepted via email</p>
+                </div>
+                <a href="mailto:gargisaxena066@gmail.com?subject=In-Kind%20Care%20Support%20Enquiry%20-%20Pawfect%20Home&body=Hello%20Pawfect%20Home!%20I%20would%20like%20to%20ask%20about%20donating%20pet%20food,%20blankets,%20or%20care%20supplies." class="w-full inline-flex items-center justify-center py-3.5 px-6 rounded-full bg-blush-500 hover:bg-blush-600 text-white font-heading font-semibold text-sm shadow-pastel-pink transition-all hover:-translate-y-0.5">
+                  Email About Care Supplies
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. DIRECT EMAIL CONTACT                                             -->
+    <!-- =================================================================== -->
+    <section id="contact" class="relative bg-lavender-50/80 py-16 lg:py-20">
+      <!-- Top Wave Divider -->
+      <div class="absolute top-0 inset-x-0 overflow-hidden leading-none pointer-events-none rotate-180">
+        <svg class="w-full h-8 sm:h-12 text-cream" viewBox="0 0 1440 74" preserveAspectRatio="none" fill="currentColor">
+          <path d="M0,24 C360,84 1080,-16 1440,42 L1440,74 L0,74 Z"/>
+        </svg>
+      </div>
+
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 reveal-section">
+        <div class="bg-white rounded-[2.25rem] p-8 sm:p-11 shadow-soft border border-lavender-100 text-center">
+          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blush-50 text-blush-600 font-semibold text-xs sm:text-sm border border-blush-100 mb-4">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            Direct Email
+          </span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-plum-900 mb-3">
+            Reach Out Directly by Email
+          </h2>
+          <p class="text-sm sm:text-base text-plum-600 max-w-xl mx-auto leading-relaxed mb-7">
+            For adoption inquiries, volunteering, or animal welfare questions, write to us directly at our email address below.
+          </p>
+
+          <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-3 p-3 sm:pl-6 rounded-3xl sm:rounded-full bg-cream border border-lavender-200 shadow-sm max-w-full">
+            <a href="mailto:gargisaxena066@gmail.com" class="font-heading text-base sm:text-lg font-bold text-plum-900 hover:text-blush-600 transition-colors break-all px-2">
+              gargisaxena066@gmail.com
+            </a>
+            <div class="flex items-center gap-2">
+              <a href="mailto:gargisaxena066@gmail.com" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blush-500 hover:bg-blush-600 text-white font-heading font-semibold text-sm shadow-pastel-pink transition-all">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <span>Send Email</span>
+              </a>
+              <button type="button" onclick="copyEmailAddress(this)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-lavender-100 hover:bg-lavender-200 text-plum-900 font-heading font-semibold text-sm transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-plum-900 text-white pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+
+        <!-- Brand Column -->
+        <div class="lg:col-span-5">
+          <a href="#home" class="inline-flex items-center gap-3 mb-4">
+            <div class="w-11 h-11 rounded-2xl bg-blush-100 flex items-center justify-center">
+              <svg class="w-6 h-6 text-blush-600" viewBox="0 0 32 32" fill="none">
+                <circle cx="8.5" cy="11.5" r="2.6" fill="currentColor"/>
+                <circle cx="13.5" cy="8.2" r="2.6" fill="currentColor"/>
+                <circle cx="19.2" cy="8.5" r="2.6" fill="currentColor"/>
+                <circle cx="23.8" cy="12.2" r="2.6" fill="currentColor"/>
+                <path d="M16 25.5C16 25.5 8.5 20.6 8.5 16.2C8.5 14.1 10.2 12.6 12.2 12.6C13.7 12.6 15.1 13.4 16 14.6C16.9 13.4 18.3 12.6 19.8 12.6C21.8 12.6 23.5 14.1 23.5 16.2C23.5 20.6 16 25.5 16 25.5Z" fill="#E57393"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-heading text-2xl font-bold text-white block leading-none">Pawfect Home</span>
+              <span class="text-xs text-blush-200 font-medium">Every Paw Deserves Love.</span>
+            </div>
+          </a>
+          <p class="text-sm text-white/75 leading-relaxed max-w-md">
+            An animal welfare initiative dedicated to rescuing abandoned companion animals, providing compassionate care and shelter, and championing responsible adoption.
+          </p>
+        </div>
+
+        <!-- Navigation Links Column -->
+        <div class="lg:col-span-3">
+          <h4 class="font-heading text-base font-bold text-white mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm text-white/75">
+            <li><a href="#home" class="hover:text-blush-200 transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-blush-200 transition-colors">About Us</a></li>
+            <li><a href="#adopt" class="hover:text-blush-200 transition-colors">Adopt a Friend</a></li>
+            <li><a href="#services" class="hover:text-blush-200 transition-colors">Our Services</a></li>
+            <li><a href="#get-involved" class="hover:text-blush-200 transition-colors">Get Involved</a></li>
+            <li><a href="#stories" class="hover:text-blush-200 transition-colors">Success Stories</a></li>
+          </ul>
+        </div>
+
+        <!-- Direct Email Contact Column -->
+        <div class="lg:col-span-4">
+          <h4 class="font-heading text-base font-bold text-white mb-4">Contact Email</h4>
+          <p class="text-sm text-white/75 mb-3">
+            Have a question or want to connect? Reach us directly via email:
+          </p>
+          <a href="mailto:gargisaxena066@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-blush-500 hover:bg-blush-600 text-white font-heading font-semibold text-sm transition-colors break-all">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <span>gargisaxena066@gmail.com</span>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+        <p>&copy; <span id="current-year"></span> Pawfect Home. Fictional Animal Welfare NGO Website Concept.</p>
+        <p>All pet profiles and stories are illustrative placeholders.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE "MEET ME" SAMPLE PET PROFILE MODAL                        -->
+  <!-- ===================================================================== -->
+  <div id="pet-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-plum-900/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-pet-name">
+    <div id="pet-modal-panel" class="bg-white rounded-[2.25rem] max-w-2xl w-full overflow-hidden shadow-soft-lg border border-blush-100 transform transition-all scale-95 opacity-0">
+      <div class="relative h-64 sm:h-72 bg-blush-100">
+        <img id="modal-pet-img" src="" alt="" class="w-full h-full object-cover" />
+        <button id="close-modal-btn" type="button" aria-label="Close modal" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/95 hover:bg-white text-plum-900 flex items-center justify-center shadow-soft transition-transform hover:scale-105">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <span class="absolute bottom-4 left-5 px-3.5 py-1.5 rounded-full bg-butter-100 text-plum-900 text-xs font-bold shadow-sm border border-butter-200">
+          Fictional Sample Profile
+        </span>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h3 id="modal-pet-name" class="font-heading text-2xl sm:text-3xl font-bold text-plum-900"></h3>
+            <p id="modal-pet-meta" class="text-sm font-semibold text-blush-600"></p>
+          </div>
+          <div id="modal-pet-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <p id="modal-pet-story" class="text-sm sm:text-base text-plum-600 leading-relaxed mb-5"></p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 p-4 rounded-2xl bg-cream border border-lavender-100 mb-6 text-xs sm:text-sm">
+          <div>
+            <span class="font-bold text-plum-900 block">Ideal Home Environment:</span>
+            <span id="modal-pet-home" class="text-plum-600"></span>
+          </div>
+          <div>
+            <span class="font-bold text-plum-900 block">Care &amp; Wellness Note:</span>
+            <span id="modal-pet-care" class="text-plum-600"></span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-end gap-3">
+          <button type="button" id="modal-secondary-close" class="w-full sm:w-auto px-6 py-3 rounded-full bg-lavender-50 hover:bg-lavender-100 text-plum-900 font-heading font-semibold text-sm transition-colors">
+            Back to Gallery
+          </button>
+          <button type="button" id="modal-adopt-cta" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-blush-500 hover:bg-blush-600 text-white font-heading font-semibold text-sm shadow-pastel-pink transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span>Inquire About This Sample Profile</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: DATA, INTERACTIVITY, MODAL & FORM VALIDATION              -->
+  <!-- ===================================================================== -->
+  <script>
+    // Set current year in footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Graceful SVG Image Fallback Handler
+    function handleImageFallback(imgElement, label) {
+      imgElement.onerror = null;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FCE7EC"/>
+              <stop offset="50%" stop-color="#EDE7F6"/>
+              <stop offset="100%" stop-color="#E2F5EA"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#bg)"/>
+          <g fill="#E57393" opacity="0.85">
+            <circle cx="355" cy="245" r="16"/>
+            <circle cx="388" cy="225" r="16"/>
+            <circle cx="424" cy="228" r="16"/>
+            <circle cx="452" cy="252" r="16"/>
+            <path d="M402 268c-26 0-48 19-48 41 0 14 10 22 24 22 9 0 16-3.5 24-3.5s15 3.5 24 3.5c14 0 24-8 24-22 0-22-22-41-48-41z"/>
+          </g>
+          <text x="400" y="375" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#2D2638">${label}</text>
+          <text x="400" y="405" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#5A5168">Pawfect Home — Every Paw Deserves Love.</text>
+        </svg>`;
+      imgElement.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // Fictional Sample Animal Profiles Data
+    const samplePets = [
+      {
+        id: 'barnaby',
+        name: 'Barnaby',
+        type: 'Dog',
+        breed: 'Golden Retriever Mix',
+        age: '1.5 Years',
+        badgeColor: 'bg-butter-100 text-plum-900',
+        cardAccent: 'border-butter-200',
+        traits: ['Gentle', 'Playful', 'Loves Walks'],
+        shortDesc: 'A sunny-hearted sweetheart who carries his favorite plush toy everywhere and adores gentle ear scratches.',
+        fullStory: 'Barnaby is a fictional sample profile representing young rescued dogs at Pawfect Home. Cheerful and eager to learn, he enjoys morning strolls, soft squeaky toys, and curling up beside his humans after playtime.',
+        idealHome: 'Active individuals or families who enjoy daily walks and positive reinforcement.',
+        careNote: 'Sample health checkup complete; responds wonderfully to gentle praise.',
+        image: 'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'mochi',
+        name: 'Mochi',
+        type: 'Cat',
+        breed: 'Domestic Shorthair',
+        age: '8 Months',
+        badgeColor: 'bg-lavender-100 text-lavender-600',
+        cardAccent: 'border-lavender-100',
+        traits: ['Purr Machine', 'Curious', 'Indoor Cozy'],
+        shortDesc: 'A soft-pawed cuddle bug who loves chasing feather wands and napping in warm laundry baskets.',
+        fullStory: 'Mochi is a fictional sample profile showcasing young kittens nurtured in our foster network. Playful yet deeply affectionate, Mochi greets visitors with tiny chirps and loves watching birds from a sunny windowsill.',
+        idealHome: 'A safe indoor home with cozy perches, scratching posts, and interactive toys.',
+        careNote: 'Thrives on structured playtime and gentle brushing.',
+        image: 'https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'clover',
+        name: 'Clover',
+        type: 'Dog',
+        breed: 'Indie Companion Mix',
+        age: '2 Years',
+        badgeColor: 'bg-mint-100 text-mint-600',
+        cardAccent: 'border-mint-200',
+        traits: ['Loyal', 'Smart', 'Calm Indoors'],
+        shortDesc: 'Bright-eyed and deeply loyal, Clover is a quick learner who loves resting her chin on your knee.',
+        fullStory: 'Clover is a fictional sample profile highlighting resilient local companion dogs. Once shy on busy streets, she blossomed in shelter care into a poised, affectionate friend who loves puzzle feeders and quiet evenings.',
+        idealHome: 'A patient, loving household looking for a devoted everyday companion.',
+        careNote: 'Walks nicely on a harness and enjoys calm social greetings.',
+        image: 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'oliver',
+        name: 'Oliver',
+        type: 'Cat',
+        breed: 'Orange Tabby Mix',
+        age: '3 Years',
+        badgeColor: 'bg-blush-100 text-blush-600',
+        cardAccent: 'border-blush-100',
+        traits: ['Affectionate', 'Calm', 'Sunbather'],
+        shortDesc: 'A marmalade gentleman with soulful eyes who enjoys slow blinks, chin rubs, and peaceful afternoon naps.',
+        fullStory: 'Oliver is a fictional sample profile illustrating adult cats waiting for serene forever homes. Easygoing and polite, Oliver loves keeping company near your desk while you read or work.',
+        idealHome: 'A calm, indoor-only home where he can be cherished as a best friend.',
+        careNote: 'Enjoys wet and dry balanced meals and cozy window hammocks.',
+        image: 'https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'daisy',
+        name: 'Daisy',
+        type: 'Dog',
+        breed: 'Beagle-Terrier Mix',
+        age: '10 Months',
+        badgeColor: 'bg-butter-100 text-plum-900',
+        cardAccent: 'border-butter-200',
+        traits: ['Joyful', 'Social', 'Snuggle Lover'],
+        shortDesc: 'With floppy ears and a perpetually wagging tail, Daisy brings instant sunshine to every room she enters.',
+        fullStory: 'Daisy is a fictional sample profile representing playful young rescues. Curious about every flower in the garden, Daisy loves short scent-walks followed by long naps on a soft fleece blanket.',
+        idealHome: 'Homes with time for playful enrichment, gentle training, and cuddles.',
+        careNote: 'Loves chew toys and positive, treat-based learning.',
+        image: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'pip',
+        name: 'Pip',
+        type: 'Cat',
+        breed: 'Calico Kitten',
+        age: '5 Months',
+        badgeColor: 'bg-lavender-100 text-lavender-600',
+        cardAccent: 'border-lavender-100',
+        traits: ['Sweet', 'Playful', 'Gentle'],
+        shortDesc: 'A tiny patchwork sweetheart who loves crinkle balls, soft blankets, and falling asleep beside you.',
+        fullStory: 'Pip is a fictional sample profile showing orphaned kittens raised with bottle-feeding and warmth. Fearless in her curiosity yet velvet-soft in her paws, Pip is ready to grow up in a loving family.',
+        idealHome: 'An attentive indoor family ready for kitten antics and lifelong care.',
+        careNote: 'Raised with gentle human socialization from early kittenhood.',
+        image: 'https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    const adoptionGrid = document.getElementById('adoption-grid');
+    const filterButtons = document.querySelectorAll('.pet-filter-btn');
+
+    // Render Adoption Cards
+    function renderPets(filterType = 'all') {
+      const filtered = filterType === 'all'
+        ? samplePets
+        : samplePets.filter(pet => pet.type === filterType);
+
+      adoptionGrid.innerHTML = filtered.map(pet => `
+        <article class="bg-white rounded-[2rem] overflow-hidden shadow-soft border ${pet.cardAccent} hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+          <div class="relative h-64 overflow-hidden bg-blush-50">
+            <img
+              src="${pet.image}"
+              alt="${pet.name} — Sample ${pet.type} Profile"
+              class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+              onerror="handleImageFallback(this, '${pet.name} (${pet.type})')"
+            />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-plum-900 text-xs font-bold shadow-sm">
+              Sample Profile
+            </span>
+            <span class="absolute top-4 right-4 px-3 py-1 rounded-full ${pet.badgeColor} text-xs font-bold shadow-sm">
+              ${pet.type} &bull; ${pet.age}
+            </span>
+          </div>
+
+          <div class="p-6 sm:p-7 flex-grow flex flex-col justify-between">
+            <div>
+              <div class="flex items-baseline justify-between gap-2 mb-1">
+                <h3 class="font-heading text-2xl font-bold text-plum-900">${pet.name}</h3>
+                <span class="text-xs font-semibold text-plum-400">${pet.breed}</span>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 my-3">
+                ${pet.traits.map(trait => `
+                  <span class="px-2.5 py-1 rounded-full bg-cream border border-lavender-100 text-plum-700 text-xs font-semibold">
+                    ${trait}
+                  </span>
+                `).join('')}
+              </div>
+
+              <p class="text-sm text-plum-600 leading-relaxed mb-6">
+                ${pet.shortDesc}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onclick="openPetModal('${pet.id}')"
+              class="w-full py-3.5 px-5 rounded-full bg-blush-500 hover:bg-blush-600 text-white font-heading font-semibold text-sm shadow-pastel-pink transition-all flex items-center justify-center gap-2 hover:-translate-y-0.5"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="6.5" cy="9.5" r="2"/>
+                <circle cx="10.2" cy="6.8" r="2"/>
+                <circle cx="14.5" cy="7" r="2"/>
+                <circle cx="17.8" cy="10" r="2"/>
+                <path d="M12 12c-3.2 0-6 2.3-6 5 0 1.8 1.4 3 3.2 3 1.1 0 2-.5 2.8-.5s1.7.5 2.8.5c1.8 0 3.2-1.2 3.2-3 0-2.7-2.8-5-6-5z"/>
+              </svg>
+              <span>Meet Me</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Initial render
+    renderPets('all');
+
+    // Filter Tab Click Handlers
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('active', 'bg-plum-900', 'text-white', 'shadow-soft');
+          b.classList.add('bg-white', 'text-plum-700');
+        });
+        btn.classList.add('active', 'bg-plum-900', 'text-white', 'shadow-soft');
+        btn.classList.remove('bg-white', 'text-plum-700');
+        renderPets(btn.dataset.filter);
+      });
+    });
+
+    // Modal Controls
+    const petModal = document.getElementById('pet-modal');
+    const petModalPanel = document.getElementById('pet-modal-panel');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const modalSecondaryClose = document.getElementById('modal-secondary-close');
+    const modalAdoptCta = document.getElementById('modal-adopt-cta');
+    let activeModalPet = null;
+
+    function openPetModal(petId) {
+      const pet = samplePets.find(p => p.id === petId);
+      if (!pet) return;
+      activeModalPet = pet;
+
+      const modalImg = document.getElementById('modal-pet-img');
+      modalImg.src = pet.image;
+      modalImg.alt = `${pet.name} — Fictional Sample ${pet.type}`;
+      modalImg.onerror = () => handleImageFallback(modalImg, `${pet.name} (Sample ${pet.type})`);
+
+      document.getElementById('modal-pet-name').textContent = pet.name;
+      document.getElementById('modal-pet-meta').textContent = `${pet.type} • ${pet.breed} • Age: ${pet.age}`;
+      document.getElementById('modal-pet-story').textContent = pet.fullStory;
+      document.getElementById('modal-pet-home').textContent = pet.idealHome;
+      document.getElementById('modal-pet-care').textContent = pet.careNote;
+
+      document.getElementById('modal-pet-tags').innerHTML = pet.traits.map(t => `
+        <span class="px-3 py-1 rounded-full bg-blush-50 text-blush-600 text-xs font-bold border border-blush-100">${t}</span>
+      `).join('');
+
+      petModal.classList.remove('hidden');
+      petModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      requestAnimationFrame(() => {
+        petModalPanel.classList.remove('scale-95', 'opacity-0');
+        petModalPanel.classList.add('scale-100', 'opacity-100');
+      });
+    }
+
+    function closePetModal() {
+      petModalPanel.classList.remove('scale-100', 'opacity-100');
+      petModalPanel.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        petModal.classList.add('hidden');
+        petModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }, 180);
+    }
+
+    closeModalBtn.addEventListener('click', closePetModal);
+    modalSecondaryClose.addEventListener('click', closePetModal);
+    petModal.addEventListener('click', (e) => {
+      if (e.target === petModal) closePetModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !petModal.classList.contains('hidden')) {
+        closePetModal();
+      }
+    });
+
+    modalAdoptCta.addEventListener('click', () => {
+      const petName = activeModalPet ? activeModalPet.name : 'a sample pet';
+      closePetModal();
+      const subject = encodeURIComponent(`Sample Adoption Inquiry: ${petName} - Pawfect Home`);
+      const body = encodeURIComponent(`Hello Pawfect Home! I viewed ${petName}'s sample profile and would love to learn more about your responsible pet adoption process.`);
+      window.location.href = `mailto:gargisaxena066@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    // Helper to Copy Email Address to Clipboard
+    function copyEmailAddress(buttonEl) {
+      const email = 'gargisaxena066@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const labelSpan = buttonEl.querySelector('span');
+      if (labelSpan) {
+        const originalText = labelSpan.textContent;
+        labelSpan.textContent = 'Copied!';
+        setTimeout(() => {
+          labelSpan.textContent = originalText;
+        }, 2000);
+      }
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden');
+      menuIconClose.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Subtle Scroll Reveal Observer
+    const revealSections = document.querySelectorAll('.reveal-section');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealSections.forEach(sec => revealObserver.observe(sec));
+  </script>
+</body>
+</html>
